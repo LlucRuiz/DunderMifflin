@@ -57,17 +57,17 @@ export class AppService {
   private clientes: Cliente[] = [
     {
       id: 1,
-      nombre: 'Michael Scott',
-      email: 'michael.scott@dundermifflin.com',
-      empresa: 'Dunder Mifflin',
+      nombre: 'Paper Co.',
+      email: 'compras@paperco.com',
+      empresa: 'Paper Co.',
       telefono: '555-0101',
       activo: true,
     },
     {
       id: 2,
-      nombre: 'Pam Beesly',
-      email: 'pam.beesly@paperco.com',
-      empresa: 'Paper Co.',
+      nombre: 'Oficinas Scranton',
+      email: 'compras@scranton.example',
+      empresa: 'Oficinas Scranton',
       telefono: '555-0102',
       activo: true,
     },
@@ -151,12 +151,18 @@ export class AppService {
       throw new BadRequestException('nombre y categoria son obligatorios');
     }
 
-    if (dto.precio < 0 || dto.stock < 0) {
-      throw new BadRequestException('precio y stock deben ser mayores o iguales a cero');
+    if (
+      !Number.isFinite(dto.precio) ||
+      !Number.isFinite(dto.stock) ||
+      dto.precio < 0 ||
+      dto.stock < 0 ||
+      (dto.stockMinimo !== undefined && (!Number.isFinite(dto.stockMinimo) || dto.stockMinimo < 0))
+    ) {
+      throw new BadRequestException('precio, stock y stock minimo deben ser validos y no negativos');
     }
 
     const producto: Producto = {
-      id: this.productos.length + 1,
+      id: this.productos.reduce((mayorId, item) => Math.max(mayorId, item.id), 0) + 1,
       nombre: dto.nombre.trim(),
       categoria: dto.categoria.trim(),
       precio: dto.precio,
@@ -166,6 +172,15 @@ export class AppService {
 
     this.productos.push(producto);
     return producto;
+  }
+
+  eliminarProducto(id: number): void {
+    const indice = this.productos.findIndex((producto) => producto.id === id);
+    if (indice === -1) {
+      throw new NotFoundException('producto no encontrado');
+    }
+
+    this.productos.splice(indice, 1);
   }
 
   listarPedidos(): Pedido[] {

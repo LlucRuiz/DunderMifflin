@@ -25,6 +25,18 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
+## API de gestión
+
+Incluye autenticación JWT, roles (`admin`, `gestor`, `consulta`, `cliente`), CRUD completo de clientes, productos y pedidos, compras con descuento automático de stock, filtros y estadísticas bajo `/api`.
+
+El usuario inicial es `admin@dundermifflin.com` con contraseña `admin123`. Configura `ADMIN_EMAIL`, `ADMIN_PASSWORD` y `JWT_SECRET` en producción.
+
+Para activar PostgreSQL define `DATABASE_URL` antes de arrancar. El esquema se crea automáticamente; usa `DATABASE_SSL=true` para conexiones SSL.
+
+Pam Beesly y Michael Scott son empleados con rol `gestor` y usan la contraseña definida en `EMPLOYEE_PASSWORD` (por defecto `empleado123`). Las cuentas registradas reciben el rol `cliente`; pueden consultar productos y comprar con `POST /api/compras`, pero nunca modificar el inventario. Solo `admin` y `gestor` pueden añadir o actualizar productos.
+
+Endpoints principales: `POST /api/auth/login`, `POST /api/auth/register`, `GET /api/clientes?q=`, `GET /api/productos?q=&categoria=&stockBajo=true`, `POST /api/compras`, `GET /api/pedidos?estado=` y `GET /api/estadisticas`. Usa `Authorization: Bearer <token>` en los endpoints protegidos.
+
 ## Project setup
 
 ```bash

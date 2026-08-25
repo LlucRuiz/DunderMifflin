@@ -23,5 +23,39 @@ describe('AppController', () => {
         pedidos: 0,
       });
     });
+
+    it('should render the contact page with Pam and LinkedIn', () => {
+      const html = appController.getContacto();
+
+      expect(html).toContain('Pam Beesly');
+      expect(html).toContain('https://www.linkedin.com');
+      expect(html).toContain('Contacta con Pam');
+      expect(html).toContain('href="/"');
+      expect(html).toContain('href="/productos/gestion"');
+    });
+
+    it('should link to the products page from the dashboard', () => {
+      const html = appController.getDashboard();
+
+      expect(html).toContain('href="/productos/gestion"');
+      expect(html).toContain('Ver catálogo');
+    });
+
+    it('should render the products page with the inventory', () => {
+      const html = appController.getProductos();
+
+      expect(html).toContain('<title>Productos | Dunder Mifflin</title>');
+      expect(html).toContain('Resma A4 premium');
+      expect(html).toContain('Catálogo operativo');
+    });
+
+    it('should render the orders page with customers and products', () => {
+      const html = appController.getPedidos();
+
+      expect(html).toContain('<title>Pedidos | Dunder Mifflin</title>');
+      expect(html).toContain('Paper Co.');
+      expect(html).toContain('Resma A4 premium');
+      expect(html).toContain('Crear pedido');
+    });
   });
 });
